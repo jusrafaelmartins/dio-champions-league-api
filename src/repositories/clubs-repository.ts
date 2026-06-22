@@ -1,4 +1,4 @@
-import fs from "fs/promises";
+import fs from "node:fs/promises";
 import type { ClubModel } from "../models/club-model";
 
 export const findAllClubs = async (): Promise<ClubModel[]> => {

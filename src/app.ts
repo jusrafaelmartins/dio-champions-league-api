@@ -10,10 +10,10 @@ function createApp() {
 
 	const corsOptions = {
 		origin: ["http://felipao.sistem.com", "http://gov.br"],
-		methods: ["GET", "UPDATE"],
+		methods: ["GET", "POST", "DELETE", "PATCH"],
 	};
 
-	app.use(cors());
+	app.use(cors(corsOptions));
 
 	return app;
 }

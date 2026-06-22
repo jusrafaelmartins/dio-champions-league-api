@@ -1,6 +1,6 @@
 import type { HttpResponse } from "../models/http-response-model";
 
-export const ok = async (data: any): Promise<HttpResponse> => {
+export const ok = async <T>(data: T): Promise<HttpResponse<T>> => {
 	return {
 		statusCode: 200,
 		body: data,

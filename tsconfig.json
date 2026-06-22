@@ -2,8 +2,11 @@
 	"compilerOptions": {
 		"target": "ES6",
 		"module": "CommonJS",
+		"moduleResolution": "node",
+		"lib": ["ES6"],
 		"outDir": "./dist",
 		"strict": true,
-		"esModuleInterop": true
+		"esModuleInterop": true,
+		"skipLibCheck": true
 	}
 }

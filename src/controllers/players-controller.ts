@@ -2,7 +2,7 @@ import type { Request, Response } from "express";
 import type { StatisticsModel } from "../models/statistics-model";
 import * as service from "../services/players-service";
 
-export const getPlayer = async (req: Request, res: Response) => {
+export const getPlayer = async (_req: Request, res: Response) => {
 	const httpResponse = await service.getPlayerService();
 	res.status(httpResponse.statusCode).json(httpResponse.body);
 };
