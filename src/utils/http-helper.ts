@@ -7,7 +7,7 @@ export const ok = async <T>(data: T): Promise<HttpResponse<T>> => {
 	};
 };
 
-export const created = async (): Promise<HttpResponse> => {
+export const created = async (): Promise<HttpResponse<{ message: string }>> => {
 	return {
 		statusCode: 201,
 		body: {
@@ -16,14 +16,14 @@ export const created = async (): Promise<HttpResponse> => {
 	};
 };
 
-export const noContent = async (): Promise<HttpResponse> => {
+export const noContent = async (): Promise<HttpResponse<null>> => {
 	return {
 		statusCode: 204,
 		body: null,
 	};
 };
 
-export const badRequest = async (): Promise<HttpResponse> => {
+export const badRequest = async (): Promise<HttpResponse<null>> => {
 	return {
 		statusCode: 400,
 		body: null,

@@ -5,56 +5,34 @@ import * as HttpResponse from "../utils/http-helper";
 
 export const getPlayerService = async () => {
 	const data = await PlayerRepostory.findAllPlayers();
-	let response = null;
-
 	if (data) {
-		response = await HttpResponse.ok(data);
-	} else {
-		response = await HttpResponse.noContent();
+		return HttpResponse.ok(data);
 	}
-
-	return response;
+	return HttpResponse.noContent();
 };
 
 export const getPlayerByIdService = async (id: number) => {
-	//pedir pro repisotório de dados
 	const data = await PlayerRepostory.findPlayerById(id);
-	let response = null;
-
 	if (data) {
-		response = await HttpResponse.ok(data);
-	} else {
-		response = await HttpResponse.noContent();
+		return HttpResponse.ok(data);
 	}
-
-	return response;
+	return HttpResponse.noContent();
 };
 
 export const createPlayerService = async (player: PlayerModel) => {
-	let response = null;
-
-	//verifica se está vazio
 	if (Object.keys(player).length !== 0) {
 		await PlayerRepostory.insertPlayer(player);
-		response = await HttpResponse.created();
-	} else {
-		response = await HttpResponse.badRequest();
+		return HttpResponse.created();
 	}
-
-	return response;
+	return HttpResponse.badRequest();
 };
 
 export const deletePlayerService = async (id: number) => {
-	let response = null;
 	const isDeleted = await PlayerRepostory.deleteOnePlayer(id);
-
 	if (isDeleted) {
-		response = await HttpResponse.ok({ message: "deleted" });
-	} else {
-		response = await HttpResponse.badRequest();
+		return HttpResponse.ok({ message: "deleted" });
 	}
-
-	return response;
+	return HttpResponse.badRequest();
 };
 
 export const updatePlayerService = async (
@@ -62,13 +40,8 @@ export const updatePlayerService = async (
 	statistics: StatisticsModel,
 ) => {
 	const data = await PlayerRepostory.findAndModifyPlayer(id, statistics);
-	let response = null;
-
 	if (Object.keys(data).length === 0) {
-		response = await HttpResponse.badRequest();
-	} else {
-		response = await HttpResponse.ok(data);
+		return HttpResponse.badRequest();
 	}
-
-	return response;
+	return HttpResponse.ok(data);
 };

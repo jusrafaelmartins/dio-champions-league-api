@@ -1,4 +1,4 @@
-import cors from "cors";
+//import cors from "cors";
 import express from "express";
 import router from "./routes";
 
@@ -8,12 +8,12 @@ function createApp() {
 	app.use(express.json());
 	app.use("/api", router);
 
-	const corsOptions = {
+	/*const corsOptions = {
 		origin: ["http://felipao.sistem.com", "http://gov.br"],
 		methods: ["GET", "POST", "DELETE", "PATCH"],
 	};
 
-	app.use(cors(corsOptions));
+	app.use(cors(corsOptions));*/
 
 	return app;
 }
