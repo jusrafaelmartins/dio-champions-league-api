@@ -7,12 +7,10 @@ export const ok = async <T>(data: T): Promise<HttpResponse<T>> => {
 	};
 };
 
-export const created = async (): Promise<HttpResponse<{ message: string }>> => {
+export const created = async <T>(data: T): Promise<HttpResponse<T>> => {
 	return {
 		statusCode: 201,
-		body: {
-			message: "successful",
-		},
+		body: data,
 	};
 };
 

@@ -1,5 +1,4 @@
 import type { PlayerModel } from "../models/player-model";
-import type { StatisticsModel } from "../models/statistics-model";
 import * as PlayerRepostory from "../repositories/players-repository";
 import * as HttpResponse from "../utils/http-helper";
 
@@ -19,10 +18,10 @@ export const getPlayerByIdService = async (id: number) => {
 	return HttpResponse.noContent();
 };
 
-export const createPlayerService = async (player: PlayerModel) => {
+export const createPlayerService = async (player: Omit<PlayerModel, "id">) => {
 	if (Object.keys(player).length !== 0) {
-		await PlayerRepostory.insertPlayer(player);
-		return HttpResponse.created();
+		const created = await PlayerRepostory.insertPlayer(player);
+		return HttpResponse.created(created);
 	}
 	return HttpResponse.badRequest();
 };
@@ -37,11 +36,14 @@ export const deletePlayerService = async (id: number) => {
 
 export const updatePlayerService = async (
 	id: number,
-	statistics: StatisticsModel,
+	data: Partial<PlayerModel>,
 ) => {
-	const data = await PlayerRepostory.findAndModifyPlayer(id, statistics);
-	if (Object.keys(data).length === 0) {
+	if (!data || Object.keys(data).length === 0) {
 		return HttpResponse.badRequest();
 	}
-	return HttpResponse.ok(data);
+	const updated = await PlayerRepostory.findAndModifyPlayer(id, data);
+	if (!updated) {
+		return HttpResponse.badRequest();
+	}
+	return HttpResponse.ok(updated);
 };

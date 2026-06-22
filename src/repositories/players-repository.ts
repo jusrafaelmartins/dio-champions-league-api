@@ -1,5 +1,4 @@
 import type { PlayerModel } from "../models/player-model";
-import type { StatisticsModel } from "../models/statistics-model";
 
 const database: PlayerModel[] = [
 	{
@@ -318,8 +317,12 @@ export const findPlayerById = async (
 	return database.find((player) => player.id === id);
 };
 
-export const insertPlayer = async (player: PlayerModel) => {
-	database.push(player);
+export const insertPlayer = async (player: Omit<PlayerModel, "id">) => {
+	const nextId =
+		database.length > 0 ? Math.max(...database.map((p) => p.id)) + 1 : 1;
+	const newPlayer: PlayerModel = { ...player, id: nextId };
+	database.push(newPlayer);
+	return newPlayer;
 };
 
 export const deleteOnePlayer = async (id: number) => {
@@ -335,14 +338,14 @@ export const deleteOnePlayer = async (id: number) => {
 
 export const findAndModifyPlayer = async (
 	id: number,
-	statistics: StatisticsModel,
-): Promise<PlayerModel> => {
-	//find player
+	data: Partial<PlayerModel>,
+): Promise<PlayerModel | undefined> => {
 	const playerIndex = database.findIndex((player) => player.id === id);
 
-	if (playerIndex !== -1) {
-		database[playerIndex].statistics = statistics;
+	if (playerIndex === -1) {
+		return undefined;
 	}
 
+	database[playerIndex] = { ...database[playerIndex], ...data, id };
 	return database[playerIndex];
 };
